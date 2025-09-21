@@ -1,0 +1,23 @@
+package lab3.bai2;
+
+public class Ghe extends CoSoVatChat {
+    private boolean coTuaGhe;
+
+    public Ghe(String ma, ChatLieu chatLieu, KichCo kichCo, int soChan, boolean coTuaGhe) {
+        super(ma, chatLieu, kichCo, soChan);
+        this.coTuaGhe = coTuaGhe;
+    }
+
+    public boolean isCoTuaGhe() { return coTuaGhe; }
+    public void setCoTuaGhe(boolean coTuaGhe) { this.coTuaGhe = coTuaGhe; }
+
+    @Override
+    public double canNang() {
+        return getSoChan() * 10 + (coTuaGhe ? 20 : 0);
+    }
+
+    @Override
+    public String toString() {
+        return "Ghe{" + super.toString() + ", coTuaGhe=" + coTuaGhe + ", canNang=" + canNang() + "}";
+    }
+}
